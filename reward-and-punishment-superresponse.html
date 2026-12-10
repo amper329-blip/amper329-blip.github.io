@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reward and Punishment Superresponse Tendency · Curiosity &amp; Learning</title>
+<meta name="description" content="Why humans react so strongly to incentives, the different types of incentive, famous examples from FedEx and Xerox, and how badly designed rewards backfire.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap">
+<style>
+/* Layout: a clean exercise-book page. Narrow reading column, faint graph-paper ground on the home hero, mono labels for subjects. */
+:root{
+  --paper:#f5f7fb; --card:#ffffff; --ink:#1c2140; --ink-2:#4a5070; --muted:#7c8199;
+  --line:#dde2ee; --grid:#e6eaf3; --accent:#2f5bd3; --accent-ink:#ffffff; --accent-soft:#e7edfc;
+  --quote:#f0f3fb;
+  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body:"Literata", Georgia, "Times New Roman", serif;
+  --ui:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#12152a; --card:#1a1e36; --ink:#e9ecf7; --ink-2:#b8bdd4; --muted:#8a90ab;
+  --line:#2c3150; --grid:#1d2240; --accent:#7f9cf5; --accent-ink:#0f1430; --accent-soft:#232a4e;
+  --quote:#1d2240; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#12152a; --card:#1a1e36; --ink:#e9ecf7; --ink-2:#b8bdd4; --muted:#8a90ab;
+  --line:#2c3150; --grid:#1d2240; --accent:#7f9cf5; --accent-ink:#0f1430; --accent-soft:#232a4e;
+  --quote:#1d2240; color-scheme:dark; }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.55}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line);background:var(--paper)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+
+.site-head nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.site-head nav a{display:block;padding:8px 14px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.98rem}
+.site-head nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.site-head nav a[aria-current="page"]{color:var(--accent-ink);background:var(--accent)}
+
+.site-foot{border-top:1px solid var(--line);margin-top:72px}
+.site-foot .wrap{padding-block:28px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;letter-spacing:-.015em;color:var(--ink)}
+.crumbs{font-family:var(--mono);font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent);text-decoration:underline}
+
+/* home */
+.hero{border-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;padding-block:72px 24px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;margin:12px 0 22px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-family:var(--body);font-size:1.08rem;color:var(--ink-2);max-width:60ch;margin:0 0 14px}
+.hero-art img{width:100%;border-radius:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:56px 0 18px}
+.section-title h2{font-size:1.5rem;margin:0}
+.section-title a{font-weight:600;font-size:.95rem;text-decoration:none}
+
+/* lists of posts */
+.post-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.post-list li{border-bottom:1px solid var(--line)}
+.post-list a{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:22px 4px;text-decoration:none;color:inherit}
+.post-list a:hover h3{color:var(--accent)}
+.post-list h3{margin:0;font-size:1.22rem;transition:color .15s}
+.post-list p{margin:0;grid-column:1;color:var(--ink-2);font-family:var(--body);font-size:.98rem;max-width:68ch}
+.post-list .meta{grid-row:1/span 2;grid-column:2;align-self:center;font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap;text-align:right}
+.series-label{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+
+/* blog subjects */
+.page-head h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:10px 0 8px;font-weight:800}
+.page-head p{font-family:var(--body);color:var(--ink-2);margin:0;max-width:60ch}
+.subjects{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:1px solid var(--line)}
+.subjects li{border-bottom:1px solid var(--line)}
+.subject{display:grid;grid-template-columns:1fr auto 24px;align-items:center;gap:16px;padding:20px 4px;text-decoration:none;color:var(--ink)}
+.s-name{font-family:var(--display);font-weight:600;font-size:1.2rem}
+.s-count{font-size:.9rem;color:var(--muted)}
+.s-arrow{color:var(--accent);font-weight:700;transition:transform .15s}
+a.subject:hover .s-name{color:var(--accent)}
+a.subject:hover .s-arrow{transform:translateX(4px)}
+.subject.empty .s-name{color:var(--muted);font-weight:500}
+@media (max-width:760px){.subjects{grid-template-columns:1fr}}
+
+/* projects */
+.project-list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.project-card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.project-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.project-card img{width:100%;aspect-ratio:16/10;object-fit:contain;padding:8px;border-bottom:1px solid var(--line);background:#fff}
+.project-card .pc-body{padding:18px 20px 22px;display:grid;gap:8px}
+.project-card h2{margin:0;font-size:1.35rem}
+.project-card p{margin:0;font-family:var(--body);color:var(--ink-2);font-size:.98rem}
+.project-card .pc-link{color:var(--accent);font-weight:600;font-size:.95rem}
+.app-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 0}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.app-banner{max-width:760px;margin:28px auto 0;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:grid;gap:8px}
+.app-banner h2{margin:0;font-size:1.25rem}
+.app-banner p{margin:0;font-family:var(--body);color:var(--ink-2)}
+
+/* article */
+.article-head{max-width:760px;margin:0 auto}
+.article-head h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.08;margin:14px 0 14px;font-weight:800}
+.article-head .summary{font-family:var(--body);font-size:1.12rem;color:var(--ink-2);margin:0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);padding-bottom:28px;border-bottom:1px solid var(--line)}
+.tag{color:var(--accent);text-decoration:none;font-weight:500}
+.tag:hover{text-decoration:underline}
+.article{max-width:760px;margin:36px auto 0;font-family:var(--body);font-size:1.06rem;line-height:1.72;color:var(--ink)}
+.article::after{content:"";display:block;clear:both}
+.article h2{font-size:1.55rem;line-height:1.2;margin:2.4em 0 .6em;padding-top:.9em;border-top:1px solid var(--line);clear:both}
+.article h2:first-child{margin-top:0;border-top:0;padding-top:0}
+.article h3{font-size:1.15rem;margin:1.6em 0 .4em}
+.article p{margin:0 0 1em}
+.article ul,.article ol{margin:0 0 1.2em;padding-left:1.3em}
+.article li{margin:.3em 0}
+.article li::marker{color:var(--accent)}
+.article strong{font-weight:700}
+.fig{margin:.4em 0 1.4em}
+.fig img{border-radius:8px;border:1px solid var(--line)}
+.fig-full{clear:both}
+.fig-full img{width:100%}
+.fig-side,.fig-side-small{float:right;margin:.3em 0 1em 28px}
+.fig-side{width:42%}
+.fig-side-small{width:32%}
+.big-q{clear:both;margin:2.4em 0;padding:28px 30px;background:var(--quote);border-radius:10px}
+.big-q p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.25;color:var(--ink);text-wrap:balance}
+.big-q::before{content:"The big question";display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.equation{margin:0 0 1.2em;padding:16px 20px;border-left:3px solid var(--accent);background:var(--quote);border-radius:0 8px 8px 0;font-family:var(--mono);font-size:1rem;display:grid;gap:6px}
+.note{font-family:var(--ui);font-size:.95rem;font-weight:600;padding:12px 16px;border-radius:8px;background:var(--accent-soft);color:var(--ink)}
+.note::before{content:"⚠  ";}
+.table-wrap{overflow-x:auto;margin:0 0 1.4em;border:1px solid var(--line);border-radius:8px;clear:both}
+table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--quote);font-weight:700}
+tr:last-child td{border-bottom:0}
+.more{max-width:760px;margin:64px auto 0}
+.more h2{font-size:1.25rem;margin:0 0 12px}
+.empty-state{margin-top:36px;padding:40px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center;font-family:var(--body)}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .hero .wrap{grid-template-columns:1fr;gap:32px;padding-block:44px}
+  .hero-art{max-width:360px}
+  .fig-side,.fig-side-small{float:none;width:100%;max-width:340px;margin:.4em 0 1.2em}
+  .post-list a{grid-template-columns:1fr}
+  .post-list .meta{grid-row:auto;grid-column:1;text-align:left}
+  .site-head nav a{padding:7px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.math{margin:0 0 1.4em;padding:14px 18px;background:var(--quote);border-radius:8px;overflow-x:auto;font-size:1.15rem}.math math{font-size:1.15em}.fig-small{max-width:420px}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="index.html">Curiosity <span>&amp;</span> Learning</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="blog.html" aria-current="page">Blog</a></li><li><a href="projects.html">Projects</a></li></ul></nav></div></header>
+<main><div class="wrap"><div class="article-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="blog.html">Blog</a><span>/</span><a href="blog-psychology.html">Psychology</a></nav><h1>Reward and Punishment Superresponse Tendency</h1><p class="summary">Why humans react so strongly to incentives, the different types of incentive, famous examples from FedEx and Xerox, and how badly designed rewards backfire.</p><div class="tags"><a class="tag" href="blog-psychology.html">Psychology</a><span>· 6 min read</span></div></div><article class="article"><h2>What Is Reward and Punishment Superresponse Tendency?</h2>
+<p>Reward and Punishment Superresponse Tendency is the idea that humans react very strongly to rewards and punishments.</p>
+<p>People naturally change their behaviour depending on the incentives connected to their actions, meaning that your choices are driven by the rewards and punishments you expect to receive.</p>
+<p><strong>Incentives</strong> are rewards or punishments that influence the way people behave and make decisions. An incentive is anything that motivates, encourages or forces a person to change their behaviour.</p>
+<ul>
+<li>If behaviour is rewarded, people usually repeat it.</li>
+<li>If behaviour is punished, people usually avoid it.</li>
+</ul>
+<p>This affects:</p>
+<ul>
+<li>Economics</li>
+<li>Business</li>
+<li>Social media</li>
+<li>Politics</li>
+<li>Education</li>
+<li>Relationships</li>
+</ul>
+<h2>Core Idea</h2>
+<p>Humans respond disproportionately because the brain is designed to "seek" rewards and to "avoid" punishments.</p>
+<p>Even very intelligent people will change their actions and thoughts because of incentives, without even realising.</p>
+<p>This means people shape the way they act and think around rewards, instead of focusing on what is actually important.</p>
+<h2>How the Mechanism Works</h2>
+<p>The Reward and Punishment Superresponse Tendency follows a predictable psychological process:</p>
+<ol>
+<li>A reward or punishment exists within a system.</li>
+<li>The brain focuses on the outcome connected to the incentive.</li>
+<li>Behaviour gradually changes in response to that incentive.</li>
+<li>Over time, repeated responses create habits and behavioural patterns.</li>
+</ol>
+<p>Humans underestimate how strongly incentives change behaviour.</p>
+<p>Even small incentives can dramatically change decision-making (linking to a previous project of mine: <a href="butterfly-effect-and-chaos-theory.html">The Butterfly Effect</a>).</p>
+<h2>Why Are Incentives So Powerful?</h2>
+<p>Humans have evolved to respond strongly to rewards and punishments, because these behaviours affected human survival.</p>
+<p>Rewards encouraged behaviour connected to:</p>
+<ul>
+<li>Food</li>
+<li>Safety</li>
+<li>Social approval</li>
+<li>Overall success</li>
+</ul>
+<p>Punishments discourage behaviour connected to danger and pain.</p>
+<p>Modern society still relies heavily on these ancient psychological systems. This is why incentives continue to heavily influence modern human behaviour.</p>
+<h2>Types of Incentive</h2>
+<h3>Financial incentives</h3>
+<p>Financial incentives are rewards connected to money or material gain (physical, tangible wealth such as money, property and assets).</p>
+<p>Examples include:</p>
+<ul>
+<li>Bonuses</li>
+<li>Discounts</li>
+<li>Salary increases</li>
+</ul>
+<p>People often change their behaviour when financial rewards are introduced. Financial incentives can boost productivity and motivation, but they can also encourage dishonesty and short-term thinking if they are designed poorly.</p>
+<h3>Social incentives</h3>
+<p>Humans naturally care about approval, status and reputation.</p>
+<p>Social incentives include:</p>
+<ul>
+<li>Praise</li>
+<li>Followers</li>
+<li>Popularity</li>
+<li>Social status</li>
+</ul>
+<p>People often change their behaviour to avoid embarrassment and gain approval. This demonstrates how powerful social pressure can become: humans are heavily influenced by what other people approve of.</p>
+<h3>Psychological incentives</h3>
+<p>Psychological incentives are connected to pleasure, fear and emotional responses. Humans naturally seek pleasure while trying to avoid pain or discomfort.</p>
+<p>Examples include:</p>
+<ul>
+<li>Happiness</li>
+<li>Fear</li>
+<li>Avoiding criticism</li>
+<li>Comfort</li>
+</ul>
+<p>These emotional responses strongly influence behaviour, even without us realising. Fear and pleasure are some of the strongest motivators in human psychology.</p>
+<h3>Structural incentives</h3>
+<p>Structural incentives are created through systems, environments and rules.</p>
+<p>Examples include:</p>
+<ul>
+<li>School grading systems</li>
+<li>Laws</li>
+<li>Social media algorithms</li>
+</ul>
+<p>People often adapt their behaviour depending on the structure of the environment around them. This demonstrates how easily systems can shape behaviour.</p>
+<h2>The FedEx Example</h2>
+<p>A famous example occurred at FedEx.</p>
+<p>Workers were initially paid by the hour to complete night shifts. Because workers earned money regardless of speed, the work was often slow and inefficient.</p>
+<p>FedEx changed the incentive system: workers were paid for completing the shift, rather than for the time spent working. As a result, the work got done much faster.</p>
+<p><strong>Lesson:</strong> when new incentives are introduced, people's behaviour changes, and they find the easiest way to earn the reward.</p>
+<h2>The Xerox Example</h2>
+<p>Another example occurred at Xerox, when sales incentives encouraged workers to promote an inferior product.</p>
+<p>Salespeople focused on maximising their commission, rather than recommending the best product for customers.</p>
+<p>Although employees were "technically performing well" according to the reward system, the incentives encouraged harmful, unethical behaviour.</p>
+<p><strong>Lesson:</strong> bad incentives often create bad outcomes.</p>
+<h2>Social Media and Rewards</h2>
+<p>Social media platforms are designed around reward systems. Users receive rewards through:</p>
+<ul>
+<li>Likes</li>
+<li>Comments</li>
+<li>Notifications</li>
+<li>Followers</li>
+<li>Overall attention</li>
+</ul>
+<p>These rewards trigger dopamine responses in the brain. As a result, people may repeatedly check social media, searching for reassurance and validation.</p>
+<p>This shows how technology uses incentives to shape habits and behaviour.</p>
+<h2>Video Games and Incentives</h2>
+<p>Video games are built around reward systems designed to maximise engagement. Players receive:</p>
+<ul>
+<li>Levels</li>
+<li>Achievements</li>
+<li>Gifts</li>
+<li>Items</li>
+</ul>
+<p>These rewards encourage gamers to play for long periods of time. Game developers carefully design how they will keep players engaged, because they understand how strongly incentives can shape behaviour.</p>
+<h2>Incentives in Education</h2>
+<p>Education systems rely heavily on rewards and punishments.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rewards</th>
+<th>Punishments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Good grades</td>
+<td>Detentions</td>
+</tr>
+<tr>
+<td>Praise</td>
+<td>Negative feedback</td>
+</tr>
+<tr>
+<td>Certificates</td>
+<td>Restrictions</td>
+</tr>
+</tbody>
+</table></div>
+<p>These systems strongly influence student behaviour and motivation. However, if students only focus on grades, their overall curiosity will decrease.</p>
+<h2>Incentives in Business</h2>
+<p>Businesses constantly use incentives, like bonuses and promotions, to influence workers and customers.</p>
+<p>Companies understand that incentives strongly shape human behaviour. However, badly designed incentives may encourage unethical behaviour, dishonesty and short-term thinking.</p>
+<h2>Failure Modes</h2>
+<p>Reward and Punishment Superresponse Tendency can create serious problems when incentives are designed poorly.</p>
+<p>Common mistakes include:</p>
+<ul>
+<li>Rewarding the wrong behaviour</li>
+<li>Ignoring incentives completely</li>
+<li>Creating excessively strong rewards</li>
+</ul>
+<p>These problems may lead to irrational and unethical behaviour, and harmful outcomes. This demonstrates why incentive design is extremely important.</p>
+<h2>Inversion</h2>
+<p>Instead of asking:</p>
+<p><em>"How do I motivate people?"</em></p>
+<p>It is often smarter to ask:</p>
+<p><em>"How could this system accidentally create bad behaviour?"</em></p>
+<p>This method is called <strong>inversion</strong>. By identifying dangerous incentives before problems appear, systems can be improved much more efficiently.</p>
+<h2>What I Have Learnt and Why It Is Important</h2>
+<ul>
+<li>I have learnt that incentives strongly influence human behaviour, motivation and decision-making.</li>
+<li>Reward systems can encourage productivity and success, but they may also create harmful, unintended consequences if designed poorly.</li>
+<li>Punishments can discourage harmful behaviour, but excessive punishment may create fear and irrational thinking.</li>
+<li>Incentives are used throughout business, education, technology, politics and social media.</li>
+<li>Understanding Reward and Punishment Superresponse Tendency helps explain why humans often behave according to systems and incentives, rather than pure logic alone.</li>
+</ul></article><section class="more"><h2>More in Psychology</h2><ul class="post-list"><li><a href="twaddle-tendency.html"><div><h3>Twaddle Tendency</h3></div><p>Why humans talk nonsense to fill silence or sound clever, what Charlie Munger said about it, and how to spot and avoid it.</p><span class="meta">5 min read</span></a></li></ul></section></div></main>
+<footer class="site-foot"><div class="wrap"><span>Curiosity &amp; Learning</span><span>© 2026 Aaryan Malik</span></div></footer>
+</body>
+</html>

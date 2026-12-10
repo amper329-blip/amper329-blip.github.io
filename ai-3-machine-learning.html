@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Understanding AI (Part 3): Machine Learning and Neural Networks · Curiosity &amp; Learning</title>
+<meta name="description" content="How machines learn from examples instead of rules, the main types of machine learning, and how neural networks use weights to make predictions.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap">
+<style>
+/* Layout: a clean exercise-book page. Narrow reading column, faint graph-paper ground on the home hero, mono labels for subjects. */
+:root{
+  --paper:#f5f7fb; --card:#ffffff; --ink:#1c2140; --ink-2:#4a5070; --muted:#7c8199;
+  --line:#dde2ee; --grid:#e6eaf3; --accent:#2f5bd3; --accent-ink:#ffffff; --accent-soft:#e7edfc;
+  --quote:#f0f3fb;
+  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body:"Literata", Georgia, "Times New Roman", serif;
+  --ui:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#12152a; --card:#1a1e36; --ink:#e9ecf7; --ink-2:#b8bdd4; --muted:#8a90ab;
+  --line:#2c3150; --grid:#1d2240; --accent:#7f9cf5; --accent-ink:#0f1430; --accent-soft:#232a4e;
+  --quote:#1d2240; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --paper:#12152a; --card:#1a1e36; --ink:#e9ecf7; --ink-2:#b8bdd4; --muted:#8a90ab;
+  --line:#2c3150; --grid:#1d2240; --accent:#7f9cf5; --accent-ink:#0f1430; --accent-soft:#232a4e;
+  --quote:#1d2240; color-scheme:dark; }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.55}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line);background:var(--paper)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+
+.site-head nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.site-head nav a{display:block;padding:8px 14px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.98rem}
+.site-head nav a:hover{color:var(--ink);background:var(--accent-soft)}
+.site-head nav a[aria-current="page"]{color:var(--accent-ink);background:var(--accent)}
+
+.site-foot{border-top:1px solid var(--line);margin-top:72px}
+.site-foot .wrap{padding-block:28px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;letter-spacing:-.015em;color:var(--ink)}
+.crumbs{font-family:var(--mono);font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent);text-decoration:underline}
+
+/* home */
+.hero{border-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center;padding-block:72px 24px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;margin:12px 0 22px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-family:var(--body);font-size:1.08rem;color:var(--ink-2);max-width:60ch;margin:0 0 14px}
+.hero-art img{width:100%;border-radius:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:56px 0 18px}
+.section-title h2{font-size:1.5rem;margin:0}
+.section-title a{font-weight:600;font-size:.95rem;text-decoration:none}
+
+/* lists of posts */
+.post-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.post-list li{border-bottom:1px solid var(--line)}
+.post-list a{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:22px 4px;text-decoration:none;color:inherit}
+.post-list a:hover h3{color:var(--accent)}
+.post-list h3{margin:0;font-size:1.22rem;transition:color .15s}
+.post-list p{margin:0;grid-column:1;color:var(--ink-2);font-family:var(--body);font-size:.98rem;max-width:68ch}
+.post-list .meta{grid-row:1/span 2;grid-column:2;align-self:center;font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap;text-align:right}
+.series-label{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 4px}
+
+/* blog subjects */
+.page-head h1{font-size:clamp(2.2rem,5vw,3.4rem);margin:10px 0 8px;font-weight:800}
+.page-head p{font-family:var(--body);color:var(--ink-2);margin:0;max-width:60ch}
+.subjects{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:1px solid var(--line)}
+.subjects li{border-bottom:1px solid var(--line)}
+.subject{display:grid;grid-template-columns:1fr auto 24px;align-items:center;gap:16px;padding:20px 4px;text-decoration:none;color:var(--ink)}
+.s-name{font-family:var(--display);font-weight:600;font-size:1.2rem}
+.s-count{font-size:.9rem;color:var(--muted)}
+.s-arrow{color:var(--accent);font-weight:700;transition:transform .15s}
+a.subject:hover .s-name{color:var(--accent)}
+a.subject:hover .s-arrow{transform:translateX(4px)}
+.subject.empty .s-name{color:var(--muted);font-weight:500}
+@media (max-width:760px){.subjects{grid-template-columns:1fr}}
+
+/* projects */
+.project-list{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.project-card{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.project-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.project-card img{width:100%;aspect-ratio:16/10;object-fit:contain;padding:8px;border-bottom:1px solid var(--line);background:#fff}
+.project-card .pc-body{padding:18px 20px 22px;display:grid;gap:8px}
+.project-card h2{margin:0;font-size:1.35rem}
+.project-card p{margin:0;font-family:var(--body);color:var(--ink-2);font-size:.98rem}
+.project-card .pc-link{color:var(--accent);font-weight:600;font-size:.95rem}
+.app-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 0}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.app-banner{max-width:760px;margin:28px auto 0;padding:22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--card);display:grid;gap:8px}
+.app-banner h2{margin:0;font-size:1.25rem}
+.app-banner p{margin:0;font-family:var(--body);color:var(--ink-2)}
+
+/* article */
+.article-head{max-width:760px;margin:0 auto}
+.article-head h1{font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.08;margin:14px 0 14px;font-weight:800}
+.article-head .summary{font-family:var(--body);font-size:1.12rem;color:var(--ink-2);margin:0 0 18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem;color:var(--muted);padding-bottom:28px;border-bottom:1px solid var(--line)}
+.tag{color:var(--accent);text-decoration:none;font-weight:500}
+.tag:hover{text-decoration:underline}
+.article{max-width:760px;margin:36px auto 0;font-family:var(--body);font-size:1.06rem;line-height:1.72;color:var(--ink)}
+.article::after{content:"";display:block;clear:both}
+.article h2{font-size:1.55rem;line-height:1.2;margin:2.4em 0 .6em;padding-top:.9em;border-top:1px solid var(--line);clear:both}
+.article h2:first-child{margin-top:0;border-top:0;padding-top:0}
+.article h3{font-size:1.15rem;margin:1.6em 0 .4em}
+.article p{margin:0 0 1em}
+.article ul,.article ol{margin:0 0 1.2em;padding-left:1.3em}
+.article li{margin:.3em 0}
+.article li::marker{color:var(--accent)}
+.article strong{font-weight:700}
+.fig{margin:.4em 0 1.4em}
+.fig img{border-radius:8px;border:1px solid var(--line)}
+.fig-full{clear:both}
+.fig-full img{width:100%}
+.fig-side,.fig-side-small{float:right;margin:.3em 0 1em 28px}
+.fig-side{width:42%}
+.fig-side-small{width:32%}
+.big-q{clear:both;margin:2.4em 0;padding:28px 30px;background:var(--quote);border-radius:10px}
+.big-q p{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.25;color:var(--ink);text-wrap:balance}
+.big-q::before{content:"The big question";display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.equation{margin:0 0 1.2em;padding:16px 20px;border-left:3px solid var(--accent);background:var(--quote);border-radius:0 8px 8px 0;font-family:var(--mono);font-size:1rem;display:grid;gap:6px}
+.note{font-family:var(--ui);font-size:.95rem;font-weight:600;padding:12px 16px;border-radius:8px;background:var(--accent-soft);color:var(--ink)}
+.note::before{content:"⚠  ";}
+.table-wrap{overflow-x:auto;margin:0 0 1.4em;border:1px solid var(--line);border-radius:8px;clear:both}
+table{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--quote);font-weight:700}
+tr:last-child td{border-bottom:0}
+.more{max-width:760px;margin:64px auto 0}
+.more h2{font-size:1.25rem;margin:0 0 12px}
+.empty-state{margin-top:36px;padding:40px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);text-align:center;font-family:var(--body)}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .hero .wrap{grid-template-columns:1fr;gap:32px;padding-block:44px}
+  .hero-art{max-width:360px}
+  .fig-side,.fig-side-small{float:none;width:100%;max-width:340px;margin:.4em 0 1.2em}
+  .post-list a{grid-template-columns:1fr}
+  .post-list .meta{grid-row:auto;grid-column:1;text-align:left}
+  .site-head nav a{padding:7px 11px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.math{margin:0 0 1.4em;padding:14px 18px;background:var(--quote);border-radius:8px;overflow-x:auto;font-size:1.15rem}.math math{font-size:1.15em}.fig-small{max-width:420px}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="index.html">Curiosity <span>&amp;</span> Learning</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="blog.html" aria-current="page">Blog</a></li><li><a href="projects.html">Projects</a></li></ul></nav></div></header>
+<main><div class="wrap"><div class="article-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="blog.html">Blog</a><span>/</span><a href="blog-artificial-intelligence.html">Artificial Intelligence</a></nav><p class="series-label" style="margin-top:22px">Understanding AI</p><h1>Understanding AI (Part 3): Machine Learning and Neural Networks</h1><p class="summary">How machines learn from examples instead of rules, the main types of machine learning, and how neural networks use weights to make predictions.</p><div class="tags"><a class="tag" href="blog-artificial-intelligence.html">Artificial Intelligence</a><span>· 8 min read</span></div></div><article class="article"><h2>Learning From Examples</h2>
+<p>Imagine you are trying to teach a friend what a mango is. You could say:</p>
+<p><em>Mangoes are oval-shaped, bright orange, sweet and roughly the size of your palm.</em></p>
+<p>However, some mangoes are yellow, so your friend might get confused about what a mango looks like. That is why, instead of giving your friend a list of rules, you should give them lots of mangoes and other fruits like oranges, apples and pears.</p>
+<p>Eventually your friend would start to see a pattern:</p>
+<p><em>"Oh, mangoes have these features and apples have these features."</em></p>
+<p>This is how machine learning works. Instead of programming the machine with set rules, we give it examples and it learns from them.</p>
+<figure class="fig fig-side"><img src="ai-machine-learning.jpg" alt="Fruits sorted by a machine learning model" loading="lazy"></figure>
+
+<h2>Memorising vs Understanding</h2>
+<p>This is a very big idea in machine learning:</p>
+<ul>
+<li><strong>Memorising</strong> is when you only remember facts. This is like knowing 2 × 2 = 4 because you've probably seen it a quadrillion times.</li>
+<li><strong>Understanding</strong> is when you actually figure out why something works, so you can work it out even if you've forgotten. Think about it like this: 2 × 3 is 2 lots of 3, which is the same as 3 + 3 = 6.</li>
+</ul>
+<p>Let's say your computer comes across a completely different fruit that is not a mango. It might struggle to guess what it is.</p>
+<p>But it understands patterns (mangoes are bright orange, oval-shaped and fit in your palm), so it can still make a good guess at what the fruit is, and if it's wrong, it learns from it.</p>
+<p>That's why machine learning is so powerful: it doesn't only memorise facts, it is constantly learning to understand patterns in data.</p>
+<h2>Where Do We See Machine Learning?</h2>
+<p>You probably see machine learning everywhere without even realising. For example:</p>
+<ul>
+<li>Social media recommends videos, shorts and reels you might enjoy.</li>
+<li>Netflix suggests shows or films similar to ones you've watched and enjoyed.</li>
+<li>Shopping websites like Amazon guess what you want next, based on items you've been interested in before. For example, if you bought golf balls from Amazon, it might then recommend golf gloves.</li>
+</ul>
+<p>These examples show what machine learning is and what it does. The computer is constantly learning and getting better and better.</p>
+<h2>AI vs Machine Learning: What's the Difference?</h2>
+<p><strong>Artificial Intelligence</strong> is the broad idea of making machines perform tasks that normally need human intelligence, like recognising speech, driving a car and playing games.</p>
+<p><strong>Machine learning</strong> is a branch of AI that focuses on teaching computers to learn from data, instead of programming them with fixed rules. In other words, AI is the big goal, whereas machine learning is one way to achieve it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Artificial Intelligence</th>
+<th>Machine learning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Making computers smart</td>
+<td>One way to make AI learn</td>
+</tr>
+<tr>
+<td>Can include rules or learning</td>
+<td>Always learns from data</td>
+</tr>
+<tr>
+<td>Is the brain</td>
+<td>How the brain learns</td>
+</tr>
+</tbody>
+</table></div>
+<p>Think of it like this: machine learning is a type of AI that helps computers improve by studying examples and looking at previous data.</p>
+<h2>Classifying Fruits Using Data</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Fruit</th>
+<th>Weight (g)</th>
+<th>Diameter (cm)</th>
+<th>Colour (green = 0, red = 100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mango</td>
+<td>190</td>
+<td>10</td>
+<td>65</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>145</td>
+<td>7</td>
+<td>90</td>
+</tr>
+<tr>
+<td>Mango</td>
+<td>210</td>
+<td>9</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>170</td>
+<td>8</td>
+<td>95</td>
+</tr>
+</tbody>
+</table></div>
+<p>From this table, you can notice that mangoes tend to be heavier and bigger than apples, whilst apples tend to be redder than mangoes.</p>
+<p>Let's say your computer comes across a fruit with a weight of 200 g, a diameter of 9 cm and a colour score of 75. It would probably predict "mango".</p>
+<p><strong>As a matrix:</strong></p>
+<div class="math"><math display="block"><mtext>Fruit data</mtext><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>190</mn></mtd><mtd><mn>10</mn></mtd><mtd><mn>65</mn></mtd></mtr><mtr><mtd><mn>145</mn></mtd><mtd><mn>7</mn></mtd><mtd><mn>90</mn></mtd></mtr><mtr><mtd><mn>210</mn></mtd><mtd><mn>9</mn></mtd><mtd><mn>70</mn></mtd></mtr><mtr><mtd><mn>170</mn></mtd><mtd><mn>8</mn></mtd><mtd><mn>95</mn></mtd></mtr></mtable><mo>]</mo></mrow></math></div>
+
+<h2>Types of Machine Learning</h2>
+<h3>1. Supervised learning</h3>
+<p>Supervised learning is very similar to learning with a teacher:</p>
+<ul>
+<li>You give the computer <strong>labelled data</strong> (examples where you already know the correct answer). For example, a picture of a dog labelled "dog", or a picture of a cat labelled "cat".</li>
+<li>The machine learns the relationship between the inputs and the labels (outputs).</li>
+<li>Once trained, it can identify new data it hasn't seen before.</li>
+</ul>
+<p><em>Example:</em> you give the computer 500 fruits, each with a weight, diameter and colour score, as well as the label "mango" or "apple". It learns to connect the patterns and features.</p>
+<h3>2. Unsupervised learning</h3>
+<p>Unsupervised learning is learning without a teacher:</p>
+<ul>
+<li>You give the computer <strong>unlabelled data</strong>, with no answers provided.</li>
+<li>The computer looks for patterns and similarities, and starts to group the data together.</li>
+<li>You don't tell the computer what the groups mean; it figures that out itself.</li>
+</ul>
+<p><em>Example:</em> you give the computer 500 fruits, showing their weight, diameter and colour, but not their labels (the fruit names). The computer will group the fruits: one group for apples, one for mangoes.</p>
+<h3>3. Reinforcement learning</h3>
+<figure class="fig fig-side"><img src="ai-reinforcement.jpg" alt="Diagram of an agent taking actions and receiving rewards" loading="lazy"></figure>
+
+<p>This is learning by trial and error, using rewards and penalties:</p>
+<ul>
+<li>The computer interacts with its environment.</li>
+<li>It tries different actions and gets feedback in the form of rewards and penalties.</li>
+<li>Over time, it learns a strategy that gets the most reward.</li>
+</ul>
+<p><em>Example:</em> imagine a robot that picks fruit out of a basket. If it picks out a mango, it gains a point; if it picks out an apple, it loses a point. Over time, it learns to recognise the features before picking. In fact, this is how a dog learns a trick like sitting: once the dog sits, it is rewarded with a treat.</p>
+<h3>4. Deep learning</h3>
+<p>This is a special type of machine learning that uses neural networks with many hidden layers:</p>
+<ul>
+<li>It's great at learning complex patterns from large amounts of data.</li>
+<li>It can work with raw data like images, sound or text, without humans needing to pick out the features.</li>
+</ul>
+<p><em>Example:</em> a deep learning system could take thousands of fruit images and learn to spot the fruits just from the pixels.</p>
+<h2>Neural Networks: How They Work</h2>
+<figure class="fig fig-side-small"><img src="ai-neural-network.jpg" alt="A neural network with an input layer, a hidden layer and an output layer" loading="lazy"></figure>
+
+<p>A neural network is almost like a team of calculators (neurons) connected in layers:</p>
+<ul>
+<li><strong>Input layer:</strong> takes in features like diameter, colour score and weight.</li>
+<li><strong>Hidden layers:</strong> process these features step by step and find patterns.</li>
+<li><strong>Output layer:</strong> gives the final prediction (for example, apple 34%, mango 66%).</li>
+</ul>
+<h3>Weights</h3>
+<p>Each connection between neurons has a <strong>weight</strong>, which decides how important that input is. These weights are stored in a matrix.</p>
+<p>In the hidden layer:</p>
+<ol>
+<li>The neuron multiplies each feature by its weight (matrix multiplication).</li>
+<li>It adds them all together.</li>
+<li>It passes the total through a process which squashes it to a value between 0 and 1 (the neuron's confidence that its pattern is present).</li>
+</ol>
+<h3>Example: mango vs apple</h3>
+<p>If a neuron is trained to spot the orange colour of a mango, it might output 0.97 when it sees that colour, showing it is very confident the pattern is there.</p>
+<p>If another neuron is trained to spot a mango's oval shape, it might output 0 when it sees a round fruit, because that pattern isn't there at all.</p>
+<p>Each neuron only checks for its own pattern. Early layers look for simple features like brightness, colour and shape, whilst later layers combine them into bigger patterns ("overall, this looks like a mango").</p>
+<h3>How the network combines the scores</h3>
+<ol>
+<li>The next hidden layer takes these scores (like 0.97 for colour and 0 for shape) as its inputs.</li>
+<li>Each input is multiplied by a new weight, added up and then squashed again.</li>
+<li>This repeats layer by layer.</li>
+<li>At the output layer, we might see: apple neuron 0.92, mango neuron 0.08.</li>
+<li>These are turned into percentages that add up to 100%: apple 92%, mango 8%.</li>
+</ol>
+<p>It could actually be a different fruit altogether, like an orange, but the model in this example has only been trained on apples and mangoes, so those are the only answers it can give.</p>
+<h3>Where do matrices fit in?</h3>
+<p>All these multiplications and additions happen at once using matrices. We covered matrices in Part 2, but here is a quick recap of how they're used in neural networks:</p>
+<ul>
+<li>A matrix is a grid of numbers.</li>
+<li>One matrix stores all the weights between two layers.</li>
+<li>Another holds the current layer's outputs.</li>
+<li>Multiply them together to get the numbers for the next layer.</li>
+</ul></article><section class="more"><h2>More in Understanding AI</h2><ul class="post-list"><li><a href="ai-1-what-is-ai.html"><div><p class="series-label">Understanding AI</p><h3>Part 1: What Is AI?</h3></div><p>What AI is, how it compares to the human brain, the biggest milestones in its history, and why AI has to turn everything into numbers.</p><span class="meta">5 min read</span></a></li><li><a href="ai-2-vectors-and-matrices.html"><div><p class="series-label">Understanding AI</p><h3>Part 2: The Maths Behind AI</h3></div><p>How AI uses vectors and matrices to store images, sound and text, and how to add and multiply matrices.</p><span class="meta">6 min read</span></a></li><li><a href="ai-4-strengths-weaknesses-bias.html"><div><p class="series-label">Understanding AI</p><h3>Part 4: Strengths, Weaknesses and Bias</h3></div><p>What AI is good at, where it falls short, how pattern matching works, and how bias creeps in when AI learns from bad data.</p><span class="meta">3 min read</span></a></li><li><a href="ai-5-logistic-regression.html"><div><p class="series-label">Understanding AI</p><h3>Part 5: Classification with Logistic Regression</h3></div><p>How logistic regression sorts things into categories, using weights, the sigmoid function and a decision boundary.</p><span class="meta">5 min read</span></a></li><li><a href="ai-6-computer-vision.html"><div><p class="series-label">Understanding AI</p><h3>Part 6: Computer Vision and CNNs</h3></div><p>How AI learns to &quot;see&quot; images, how convolutional neural networks use small filters, and how they recognise handwritten digits.</p><span class="meta">3 min read</span></a></li></ul></section></div></main>
+<footer class="site-foot"><div class="wrap"><span>Curiosity &amp; Learning</span><span>© 2026 Aaryan Malik</span></div></footer>
+</body>
+</html>
