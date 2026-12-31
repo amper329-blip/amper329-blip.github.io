@@ -157,38 +157,75 @@ tr:last-child td{border-bottom:0}
   .site-head nav a{padding:7px 11px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.fig figcaption{font-size:.9rem;line-height:1.5;color:var(--ink-2);margin-top:8px}
+.big-eq{margin:6px 0 1.4em;padding:22px 16px;text-align:center;font-size:1.45rem;font-weight:600;background:var(--quote);border-radius:10px}.fig figcaption{font-size:.9rem;line-height:1.5;color:var(--ink-2);margin-top:8px}
 </style>
 <script src="analytics.js" defer></script>
 </head>
 <body>
 <header class="site-head"><div class="wrap"><a class="brand" href="index.html">Curiosity <span>&amp;</span> Learning</a><nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="blog.html">Blog</a></li><li><a href="projects.html" aria-current="page">Projects</a></li></ul></nav></div></header>
-<main><div class="wrap"><div class="article-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span>/</span><span>Chaos Lab</span></nav><h1>Chaos Lab: Can AI Predict Chaos?</h1><p class="summary">A 15-day project testing whether AI can learn to predict a chaotic double pendulum, and how it compares with the laws of physics, plus an interactive app to try it yourself.</p><div class="tags"><a class="tag" href="blog-physics.html">Physics</a></div><div class="app-cta"><a class="btn" href="chaoslab-app.html">▶ Open the Chaos Lab app</a></div></div><article class="article" style="margin-top:44px"><h2>About This Project</h2>
-<p>A double pendulum is one pendulum hanging from the end of another, a bit like an arm with an elbow. Its motion follows exact laws of physics; nothing about it is random. Yet if you release it from an angle that's different by just a thousandth of a degree, a few seconds later it will be doing something completely different. This is what scientists call chaos.</p>
+<main><div class="wrap"><div class="article-head"><nav class="crumbs" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span>/</span><span>Chaos Lab</span></nav><h1>Chaos Lab: Can AI Predict Chaos?</h1><p class="summary">A 15-day project testing whether AI can learn to predict a chaotic double pendulum, and how it compares with the laws of physics, plus an interactive app to try it yourself.</p><div class="tags"><a class="tag" href="blog-physics.html">Physics</a><span>· 30/11/26</span></div><div class="app-cta"><a class="btn" href="chaoslab-app.html">▶ Open the Chaos Lab app</a></div></div><article class="article" style="margin-top:44px"><h2>About This Project</h2>
+<p>A double pendulum is one pendulum hanging from the end of another, a bit like an arm with an elbow. Its motion follows exact laws of physics; nothing about it is random. Yet if you release it from an angle that's different by just a thousandth of a degree, a few seconds later it will be doing something completely different. This is called chaos.</p>
 <p>Over 15 days I set out to answer one question: can artificial intelligence learn to predict a chaotic double pendulum, and how does it compare with using the laws of physics?</p>
-<p>I built my own pendulum simulator, used it to generate thousands of examples, trained AI models on them, and then tested those models against physics in a fair head-to-head comparison.</p>
-<p>It's worth being clear from the start: every pendulum in this project is a computer simulation. It's an idealised pendulum, with weightless rods, point masses and no friction or air resistance, not a real one in a lab.</p>
-<figure class="fig fig-side"><img src="chaoslab-day05-double-pendulum-animation.gif" alt="Animation of a double pendulum swinging" loading="lazy"><figcaption>My simulated double pendulum. The orange trail shows the path of the bottom mass.</figcaption></figure>
+<p>I built my own pendulum simulator, used it to create thousands of examples, trained AI models on them, and then tested those models against physics in a fair head-to-head comparison.</p>
+<p>Every pendulum in this project is a computer simulation, not a real one. It's an idealised pendulum, with weightless rods, point masses and no friction or air resistance.</p>
+<figure class="fig fig-side"><img src="chaoslab-day05-double-pendulum-animation.gif" alt="My simulated double pendulum. The orange trail shows the path of the bottom mass." loading="lazy"><figcaption>My simulated double pendulum. The orange trail shows the path of the bottom mass.</figcaption></figure>
 
+<h2>The Project at a Glance</h2>
+<ul>
+<li><strong>Day 1:</strong> Saw chaos in a simple maths equation: two almost identical starting numbers quickly became completely different.</li>
+<li><strong>Day 2:</strong> Built my first simulation of a single pendulum.</li>
+<li><strong>Day 3:</strong> Measured my simulation's errors and switched to a far more accurate tool, SciPy.</li>
+<li><strong>Day 4:</strong> Built a double-pendulum simulator and checked it was accurate.</li>
+<li><strong>Day 5:</strong> Showed the double pendulum is chaotic: a 0.001° difference changed everything within 12 seconds.</li>
+<li><strong>Day 6:</strong> Created 100 simulated swings as training data for the AI.</li>
+<li><strong>Day 7:</strong> Trained my first AI and compared it with a simple guess.</li>
+<li><strong>Day 8:</strong> Tested the AI on predicting several seconds ahead, and found its small mistakes pile up.</li>
+<li><strong>Day 9:</strong> Raced the AI against physics. Physics won.</li>
+<li><strong>Day 10:</strong> Built better AIs, including a neural network, but physics was still ahead.</li>
+<li><strong>Day 11:</strong> Measured the butterfly effect: much better measurements only buy a few extra seconds.</li>
+<li><strong>Day 12:</strong> Measured how far ahead each method can predict, and how chaotic different swings are.</li>
+<li><strong>Day 13:</strong> Ran a final fair test on unseen pendulums. Physics lasted about 2.5 times longer than the AI.</li>
+<li><strong>Day 14:</strong> Built Chaos Lab, an interactive app to explore the results.</li>
+<li><strong>Day 15:</strong> Wrote up and shared the project.</li>
+</ul>
+<p>Each day is written up with its Aim, Why, What I did, What I measured, Result and What I learned.</p>
 <h2>How I Measured the Predictions</h2>
 <p>From Day 8 onwards, every prediction was judged the same way:</p>
 <ul>
 <li><strong>The real answer:</strong> a highly accurate physics simulation works out where the pendulum actually goes.</li>
 <li><strong>The prediction:</strong> the AI (or another method) predicts where it goes.</li>
-<li><strong>The mistake:</strong> at each moment, I compare the angle of the bottom rod in the prediction with the real one. The difference in degrees is the mistake, measured the shortest way round, so it's always between 0° (spot on) and 180° (pointing the opposite way).</li>
-<li><strong>The horizon:</strong> I treat a prediction as having failed once its mistake goes above 20°. The time until that happens is the prediction's horizon, meaning how far ahead it can usefully predict. Longer is better.</li>
+<li><strong>The mistake:</strong> at each moment, I compare the angle of the bottom rod in the prediction with the real one. The difference in degrees is the mistake. It's measured the shortest way round, so it's always between 0° (spot on) and 180° (pointing the opposite way).</li>
+<li><strong>The horizon:</strong> a prediction counts as failed once its mistake goes above 20°. The time until that happens is its horizon, meaning how far ahead it can usefully predict. Longer is better.</li>
 </ul>
-<p>Every method was tested on the same pendulums, from the same starting positions, and results were averaged over 15 pendulums. As a reference point, a completely random guess would be about 90° wrong on average.</p>
+<p>Every method was tested on the same pendulums, from the same starting positions, with results averaged over 15 pendulums. For reference, a completely random guess would be about 90° wrong on average.</p>
 <h2>Week 1: Building a Pendulum Simulator</h2>
 <h3>Day 1: What Is Chaos?</h3>
 <p><strong>Aim:</strong> Understand how something can follow exact rules and still be hard to predict.</p>
-<p><strong>What I did:</strong> Before touching any physics, I tested a very simple rule: take a number, multiply it by 4 and by (1 minus itself), and repeat. Running it twice from the same start gave identical answers, so it is deterministic: there's no randomness involved. I then ran it from 0.2 and from 0.2000001, a tiny nudge of one ten-millionth.</p>
+<p><strong>Why:</strong> Before tackling a pendulum, I needed to see what chaos actually looks like in the simplest possible case.</p>
+<p><strong>What I did:</strong> Day 1 doesn't involve a pendulum yet. I started with a simple maths equation, because it shows chaos in its most basic form, before building anything more complicated. The equation is a famous one called the logistic map, and it turns one number into the next:</p>
+<div class="big-eq">next number = 4 × number × (1 − number)</div>
+
+<p>You choose a starting number between 0 and 1, put it into the equation, and get a new number. Then you put that new number back in, again and again. Each time is one step. For example, starting at 0.2:</p>
+<ul>
+<li>Step 1: 4 × 0.2 × (1 − 0.2) = 0.64</li>
+<li>Step 2: 4 × 0.64 × (1 − 0.64) = 0.9216</li>
+<li>…and so on.</li>
+</ul>
+<p><strong>Why there are no units:</strong> the logistic map was invented to model populations, where each number means how full something is, as a fraction of its maximum (0.2 = 20% full, 1 = completely full). A fraction of a whole has no units, so these numbers aren't degrees or seconds. They're plain numbers that always stay between 0 and 1.</p>
+<p>I ran the equation twice from 0.2 and got exactly the same numbers both times. That shows the rule is deterministic: there's no randomness, and the same start always gives the same result.</p>
+<p>Then I ran it from two starting numbers that were almost identical:</p>
+<ul>
+<li>Run 1 started at 0.2</li>
+<li>Run 2 started at 0.2000001, a tiny nudge of one ten-millionth</li>
+</ul>
+<p><strong>What I measured:</strong> at every step, each run produces one number. I compared the two numbers at the same step and measured the gap between them (the bigger number minus the smaller one). A gap of 0 means the runs are identical; a bigger gap means they've become more different.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Step</th>
-<th>Start 0.2</th>
-<th>Start 0.2000001</th>
+<th>Run 1 (started at 0.2)</th>
+<th>Run 2 (started at 0.2000001)</th>
+<th>Gap</th>
 </tr>
 </thead>
 <tbody>
@@ -196,47 +233,67 @@ tr:last-child td{border-bottom:0}
 <td>1</td>
 <td>0.6400</td>
 <td>0.6400</td>
+<td>0.0000</td>
 </tr>
 <tr>
 <td>7</td>
 <td>0.4020</td>
 <td>0.4019</td>
+<td>0.0001</td>
 </tr>
 <tr>
 <td>16</td>
 <td>0.0617</td>
 <td>0.0699</td>
+<td>0.0082</td>
 </tr>
 <tr>
 <td>19</td>
 <td>0.8200</td>
 <td>0.7095</td>
+<td>0.1105</td>
 </tr>
 <tr>
 <td>22</td>
 <td>0.1264</td>
 <td>0.9750</td>
+<td>0.8486</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result:</strong> The two runs were indistinguishable at first, began to differ at step 7, and by step 19 had nothing to do with each other.</p>
-<p><strong>What I learned:</strong> Chaos is not the same as randomness. A chaotic system follows fixed rules, but a tiny difference at the start keeps growing. Since no real measurement is ever perfect, predictions eventually break down. It's the same reason weather forecasts become unreliable after a week or two.</p>
-<figure class="fig fig-full"><img src="chaoslab-day01-two-runs.png" alt="Graph of the two runs of the rule" loading="lazy"><figcaption>The thin orange line (nudged start) sits inside the thick blue line until about step 17, then the two go completely different ways.</figcaption></figure>
+<p><strong>Result:</strong> The gap started at just 0.0000001, far too small to notice. It first showed up at step 7, and by step 19 it had grown about a million times bigger. After that, the two runs had nothing to do with each other.</p>
+<p><strong>What I learned:</strong> Chaos is not randomness. A chaotic system follows exact rules, but a tiny difference at the start keeps growing until it's huge. In real life nothing can be measured perfectly, so there's always a tiny difference at the start, and predictions eventually go wrong. It's the same reason weather forecasts become unreliable after a week or two. On Day 5, I found the double pendulum behaves in exactly this way.</p>
+<figure class="fig fig-full"><img src="chaoslab-day01-two-runs.png" alt="Both runs plotted step by step. The thin orange line (Run 2) sits inside the thick blue line (Run 1) until about step 17, then the two go completely different ways." loading="lazy"><figcaption>Both runs plotted step by step. The thin orange line (Run 2) sits inside the thick blue line (Run 1) until about step 17, then the two go completely different ways.</figcaption></figure>
 
 <h3>Day 2: The Simple Pendulum</h3>
 <p><strong>Aim:</strong> Understand how an ordinary pendulum swings, and build my first simulation.</p>
-<p><strong>What I did:</strong> Gravity always pulls a pendulum back towards the bottom, and the further it's tilted, the stronger that pull. A computer can't follow smooth motion, so my simulation moves the pendulum forward in tiny time steps of 0.01 seconds. At each step it works out the pull, updates the speed, then updates the position.</p>
+<p><strong>Why:</strong> A single pendulum is predictable, so it's the right place to learn how to simulate motion before making it harder.</p>
+<p><strong>What I did:</strong> This is where the pendulum work begins. Gravity always pulls a pendulum back towards the bottom, and the further it's tilted, the stronger that pull. A computer can't follow smooth motion, so it has to move the pendulum forward in tiny time steps of 0.01 seconds. I wrote my own simulation in Python using a method called Euler–Cromer. In each step it:</p>
+<ol>
+<li>works out the pull of gravity at the current angle,</li>
+<li>uses that pull to update the pendulum's speed,</li>
+<li>uses the new speed to update its angle.</li>
+</ol>
+<p>Repeating this 1,000 times gives 10 seconds of swinging.</p>
 <p><strong>What I measured:</strong> how long one full swing takes, and whether the pendulum's total energy stays constant, as physics says it should.</p>
-<p><strong>Result:</strong> Released from 30°, the pendulum swung evenly between +30° and −30°, taking about 2 seconds per swing. That agrees with the textbook formula (2.006 seconds). Its energy shifted back and forth between height (highest when it's out at the side and momentarily still) and movement (highest at the bottom, where it's fastest), while the total stayed almost perfectly constant.</p>
-<figure class="fig fig-full"><img src="chaoslab-day02-simple-pendulum.png" alt="Graph of the simple pendulum&#x27;s angle over time" loading="lazy"><figcaption>The angle of the pendulum over 10 seconds: about five full swings, each taking roughly 2 seconds.</figcaption></figure>
+<p><strong>Result:</strong> Released from 30°, the pendulum swung evenly between +30° and −30°, taking about 2 seconds per swing, which matches the textbook formula (2.006 seconds).</p>
+<p>A swinging pendulum has two kinds of energy, and they keep swapping:</p>
+<ul>
+<li><strong>Height energy</strong> comes from how high the ball is. It's largest at the two ends of the swing, where the ball is at its highest point and stops for an instant before swinging back.</li>
+<li><strong>Movement energy</strong> comes from how fast the ball is going. It's largest at the bottom of the swing, where the ball is moving fastest.</li>
+</ul>
+<p>As the ball swings down, height energy turns into movement energy; as it swings back up, movement energy turns back into height energy. In my simulation, the total of the two stayed almost exactly the same throughout, just as physics says it should.</p>
+<p><strong>What I learned:</strong> Moving in steps creates a small error each time, because the method treats the pull as fixed during each step, when in reality it changes continuously. Checking that total energy stays constant is a simple way to test whether a simulation is working.</p>
+<figure class="fig fig-full"><img src="chaoslab-day02-simple-pendulum.png" alt="The pendulum&#x27;s angle over 10 seconds: five even swings, each about 2 seconds long." loading="lazy"><figcaption>The pendulum&#x27;s angle over 10 seconds: five even swings, each about 2 seconds long.</figcaption></figure>
 
-<figure class="fig fig-full"><img src="chaoslab-day02-energy.png" alt="Three graphs of height energy, movement energy and total energy" loading="lazy"><figcaption>Top: height energy. Middle: movement energy. Bottom: the two added together, which stays flat. Energy is swapped, never lost.</figcaption></figure>
+<figure class="fig fig-full"><img src="chaoslab-day02-energy.png" alt="Top: height energy. Middle: movement energy. Bottom: the two added together, which stays flat. Energy is swapped, never lost." loading="lazy"><figcaption>Top: height energy. Middle: movement energy. Bottom: the two added together, which stays flat. Energy is swapped, never lost.</figcaption></figure>
 
-<p><strong>What I learned:</strong> Moving in steps introduces a small error each time: the computer treats the pull as fixed during each step, when in reality it changes continuously. Checking that total energy stays constant turned out to be a simple, powerful way to test a simulation.</p>
 <h3>Day 3: How Accurate Is the Simulation?</h3>
 <p><strong>Aim:</strong> Measure the simulation's error, and find a more accurate method.</p>
-<p><strong>What I did:</strong> I ran the simulation with larger and smaller time steps, then switched to SciPy, a free scientific library that checks the pull several times within each step.</p>
-<p><strong>What I measured:</strong> how much the total energy drifted (its highest value minus its lowest). In perfect physics this is zero, so any drift is error.</p>
+<p><strong>Why:</strong> If my simulator had big errors of its own, I couldn't trust it as the "real answer" for testing the AI later.</p>
+<p><strong>What I did:</strong> In a perfect simulation of my pendulum, the total energy would never change at all. That's because of a basic law of physics called conservation of energy: energy can't be created or destroyed, only changed from one form to another. In real life, friction and air resistance slowly turn a pendulum's energy into heat, which is why real swings eventually stop. My simulated pendulum has no friction and no air resistance, so nothing can take energy away. Gravity only swaps energy between height and movement. So the total should stay exactly the same, and any change in it must be an error made by the simulation.</p>
+<p>I used this as a test. I ran my Euler–Cromer simulation with larger and smaller time steps, then tried SciPy, a free scientific toolkit used by professional scientists. SciPy's method (called RK45) checks the pull several times within each step instead of once, and automatically shrinks its steps whenever it needs to, so its errors stay tiny.</p>
+<p><strong>What I measured:</strong> how much the total energy drifted (its highest value minus its lowest) over 10 seconds. A perfect simulation would score 0.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -246,35 +303,43 @@ tr:last-child td{border-bottom:0}
 </thead>
 <tbody>
 <tr>
-<td>My code, 0.1 s steps</td>
+<td>Euler–Cromer, 0.1-second steps</td>
 <td>0.414</td>
 </tr>
 <tr>
-<td>My code, 0.01 s steps</td>
+<td>Euler–Cromer, 0.01-second steps</td>
 <td>0.040</td>
 </tr>
 <tr>
-<td>My code, 0.001 s steps</td>
+<td>Euler–Cromer, 0.001-second steps</td>
 <td>0.004</td>
 </tr>
 <tr>
-<td>SciPy</td>
+<td>SciPy (RK45)</td>
 <td>0.00000004</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result:</strong> Making the steps 10 times smaller made the error 10 times smaller. SciPy was about 100,000 times more accurate than my best attempt, and still took only about 0.05 seconds per simulation.</p>
-<p><strong>What I learned:</strong> Accuracy usually costs time, but here the trade-off was clearly worth it. From this point on, SciPy produced all the "real answers" in the project.</p>
+<p><strong>Result:</strong> Making the steps 10 times smaller made the error 10 times smaller, getting closer and closer to the perfect score of 0. SciPy came very close indeed: about 100,000 times more accurate than my best Euler–Cromer run, while still taking only about 0.05 seconds per simulation.</p>
+<p><strong>What I learned:</strong> More accuracy usually costs more time, but here the trade-off was clearly worth it. From this point on, SciPy produced all the "real answers" in the project.</p>
 <h3>Day 4: The Double Pendulum</h3>
 <p><strong>Aim:</strong> Build a double-pendulum simulator and check that it works.</p>
-<p><strong>What I did:</strong> A double pendulum's position and motion at any moment are captured by four numbers: the angle and speed of each rod. The two rods constantly pull on each other, so neither can be worked out on its own. I took the standard equations of motion from a trusted physics source and used SciPy to solve them.</p>
-<p><strong>What I measured:</strong> whether total energy stayed constant over a 10-second run.</p>
-<p><strong>Result:</strong> Starting with the top rod at 120° and the bottom rod at −20°, the bottom rod flipped over the top more than three times in 10 seconds. Total energy held at 0.5916 throughout, with an error of about 0.0003%, so the simulator passed.</p>
-<p><strong>What I learned:</strong> One easy test (a pendulum hanging still stays still) doesn't prove much, because plenty of wrong equations would pass it too. The energy check is much stronger evidence, though even that isn't absolute proof.</p>
+<p><strong>Why:</strong> The double pendulum is the chaotic system the whole project is about, so I needed a simulator for it that I could trust.</p>
+<p><strong>What I did:</strong> A double pendulum's position and motion at any moment are captured by four numbers: the angle and speed of each rod. The two rods constantly pull on each other, so neither can be worked out on its own.</p>
+<p>I built the simulator in two parts:</p>
+<ul>
+<li><strong>The equations:</strong> I took the standard equations for a double pendulum from a trusted physics source and wrote them into Python. Given the four numbers, they work out how hard each rod is being pulled at that moment.</li>
+<li><strong>The solver:</strong> I gave those equations to SciPy (the same accurate RK45 method from Day 3), which steps the pendulum forward through time.</li>
+</ul>
+<p>I then tested it with the top rod starting at 120° and the bottom rod at −20°, both held still and then let go.</p>
+<p><strong>What I measured:</strong> whether the total energy stayed constant over a 10-second run (the same test as Day 3).</p>
+<p><strong>Result:</strong> Total energy held at 0.5916 throughout, with an error of only about 0.0003%, so the simulator passed. The motion itself was far wilder than the single pendulum's: within 10 seconds, the bottom rod had flipped right over the top more than three times.</p>
+<p><strong>What I learned:</strong> Adding a second rod changes everything. A single pendulum swings neatly back and forth, but a double pendulum can loop over the top, which creates a practical problem: each time a rod goes round, the computer keeps counting its angle past 360° (361°, 362° and so on), even though 361° points the same way as 1°. I had to account for this in every later comparison by always measuring angle differences the shortest way round.</p>
 <h3>Day 5: Making Chaos Visible</h3>
 <p><strong>Aim:</strong> See chaos happen in the double pendulum.</p>
-<p><strong>What I did:</strong> I released two double pendulums side by side: one at 120°, and one nudged by 0.001°, to 120.001°.</p>
-<p><strong>What I measured:</strong> how far apart the two bottom rods were pointing at each moment.</p>
+<p><strong>Why:</strong> To prove that the double pendulum really is chaotic, and to see how quickly a tiny difference takes over.</p>
+<p><strong>What I did:</strong> Using my SciPy simulator, I released two double pendulums side by side: one with its top rod at 120°, and one nudged by 0.001° to 120.001°. Everything else was identical.</p>
+<p><strong>What I measured:</strong> how far apart the two bottom rods were pointing at each moment, in degrees.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -284,37 +349,38 @@ tr:last-child td{border-bottom:0}
 </thead>
 <tbody>
 <tr>
-<td>2 s</td>
+<td>2 seconds</td>
 <td>0.002°</td>
 </tr>
 <tr>
-<td>4 s</td>
+<td>4 seconds</td>
 <td>0.019°</td>
 </tr>
 <tr>
-<td>6 s</td>
+<td>6 seconds</td>
 <td>0.17°</td>
 </tr>
 <tr>
-<td>8 s</td>
+<td>8 seconds</td>
 <td>2.1°</td>
 </tr>
 <tr>
-<td>12 s</td>
+<td>12 seconds</td>
 <td>62°</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result:</strong> For roughly 10 seconds the two pendulums looked identical, but the gap was growing the whole time. Around 11.5 seconds they visibly split, and from then on they moved completely independently.</p>
-<figure class="fig fig-full"><img src="chaoslab-day05-two-pendulums.png" alt="Graph of both pendulums&#x27; bottom rod angles" loading="lazy"><figcaption>Bottom rod angle of both pendulums. The thin orange line leaves the thick blue line at about 11.5 seconds.</figcaption></figure>
+<p><strong>Result:</strong> For about 10 seconds the two pendulums looked identical, but the gap was growing the whole time. At around 11.5 seconds they visibly split, and from then on they moved completely independently.</p>
+<p><strong>What I learned:</strong> This is exactly the same behaviour I saw with the logistic map on Day 1: a tiny difference at the start that grows until the two runs have nothing in common, so the double pendulum really is chaotic. It also showed that a difference can be real long before you can see it: the gap was there from the very first moment, just too small to notice for 10 seconds.</p>
+<figure class="fig fig-full"><img src="chaoslab-day05-two-pendulums.png" alt="Bottom rod angle of both pendulums. The thin orange line leaves the thick blue line at about 11.5 seconds." loading="lazy"><figcaption>Bottom rod angle of both pendulums. The thin orange line leaves the thick blue line at about 11.5 seconds.</figcaption></figure>
 
-<figure class="fig fig-full"><img src="chaoslab-day05-gap-between-pendulums.png" alt="Graph of the gap between the two pendulums" loading="lazy"><figcaption>The gap between the two pendulums (averaged over each second). It stays near zero for 10 seconds, then shoots up.</figcaption></figure>
+<figure class="fig fig-full"><img src="chaoslab-day05-gap-between-pendulums.png" alt="The gap between the two pendulums (averaged over each second). It stays near zero for 10 seconds, then shoots up." loading="lazy"><figcaption>The gap between the two pendulums (averaged over each second). It stays near zero for 10 seconds, then shoots up.</figcaption></figure>
 
-<p><strong>What I learned:</strong> A difference can be real long before it's visible. I also had to measure the gap carefully: when a rod loops all the way round, the computer keeps counting (361°, 362°…), so I always measured the gap the shortest way round.</p>
 <h2>Week 2: Teaching an AI to Predict the Pendulum</h2>
 <h3>Day 6: Building a Dataset</h3>
 <p><strong>Aim:</strong> Create examples for an AI to learn from.</p>
-<p><strong>What I did:</strong> AI learns from examples, much like practising past exam questions. I ran my simulator 100 times from random starting angles, recording the pendulum every 0.01 seconds for 10 seconds. Each example pairs "here is the pendulum now" with "here is how it changes over the next 0.01 seconds".</p>
+<p><strong>Why:</strong> An AI can only learn from examples, so I needed lots of them, split fairly so the final test would be honest.</p>
+<p><strong>What I did:</strong> AI learns from examples, much like practising past exam questions. I ran my SciPy simulator 100 times from random starting angles, recording the pendulum every 0.01 seconds for 10 seconds. Each example pairs "here is the pendulum now" with "here is how it changes over the next 0.01 seconds". I then split the 100 runs into three groups:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -341,15 +407,17 @@ tr:last-child td{border-bottom:0}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result:</strong> 70,000 training examples.</p>
+<p><strong>What I measured:</strong> how many examples each group contained.</p>
+<p><strong>Result:</strong> 70,000 training examples, 15,000 validation examples and 15,000 test examples.</p>
 <p><strong>What I learned:</strong></p>
 <ul>
 <li>Whole runs must stay in one group. Two neighbouring moments from the same run are almost identical, so if one ended up in training and the next in testing, the AI could effectively copy the answer. This is called data leakage, and it makes a model look better than it really is.</li>
-<li>I described each rod by the direction it points, not its raw angle. Otherwise the AI would treat 30° and 390° (30° plus one full loop) as different positions, when they're physically the same.</li>
+<li>I described each rod to the AI by the direction it points, not its raw angle. Otherwise the AI would treat 30° and 390° (30° plus one full loop) as different positions, when they're physically the same.</li>
 </ul>
 <h3>Day 7: The First AI</h3>
 <p><strong>Aim:</strong> Train an AI and test whether it beats a simple baseline.</p>
-<p><strong>What I did:</strong> First I set a baseline, a deliberately simple guess to compare against: "the pendulum keeps moving at its current speed." Any AI that can't beat this isn't worth using. I then trained a random forest model (explained on Day 10). Both had to predict one step: how the pendulum changes over the next 0.01 seconds.</p>
+<p><strong>Why:</strong> To find out whether an AI can learn anything useful about the pendulum at all, compared with a simple guess.</p>
+<p><strong>What I did:</strong> First I set a baseline, a deliberately simple guess to compare against: "the pendulum keeps moving at its current speed." Any AI that can't beat this isn't worth using. Then I trained my first AI, a random forest, using a free Python toolkit called scikit-learn. A random forest makes predictions by finding past examples that look most like the current situation and averaging what happened next (explained in more detail on Day 10). Both had to predict one step: how the pendulum changes over the next 0.01 seconds.</p>
 <p><strong>What I measured:</strong> the average one-step mistake in the predicted change of the angles and speeds, across 15,000 validation examples.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -375,10 +443,11 @@ tr:last-child td{border-bottom:0}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result:</strong> The AI was about 7 times better at predicting changes in speed, but about 6 times worse at changes in angle.</p>
+<p><strong>Result:</strong> The random forest was about 7 times better at predicting changes in speed, but about 6 times worse at changes in angle.</p>
 <p><strong>What I learned:</strong> A model can be strong in one area and weak in another. The baseline wins on angles because it uses the exact relationship (angle change = speed × time), while the AI can only approximate it from examples.</p>
 <h3>Day 8: Predicting Further Ahead with Rollouts</h3>
 <p><strong>Aim:</strong> Find out whether the AI can predict seconds ahead, not just one step.</p>
+<p><strong>Why:</strong> Predicting 0.01 seconds ahead isn't very useful; a real prediction needs to reach seconds into the future.</p>
 <p><strong>What I did:</strong> To predict further ahead, I used a rollout: the AI predicts 0.01 seconds ahead, then uses its own prediction as the starting point for the next step, repeated 300 times to cover 3 seconds.</p>
 <p><strong>What I measured:</strong> the average mistake in the bottom rod's angle over time, across the 15 validation pendulums.</p>
 <div class="table-wrap"><table>
@@ -391,32 +460,33 @@ tr:last-child td{border-bottom:0}
 </thead>
 <tbody>
 <tr>
-<td>0.5 s</td>
+<td>0.5 seconds</td>
 <td>36°</td>
 <td>6°</td>
 </tr>
 <tr>
-<td>1.0 s</td>
+<td>1 second</td>
 <td>97°</td>
 <td>14°</td>
 </tr>
 <tr>
-<td>2.0 s</td>
+<td>2 seconds</td>
 <td>85°</td>
 <td>38°</td>
 </tr>
 <tr>
-<td>3.0 s</td>
+<td>3 seconds</td>
 <td>52°</td>
 <td>68°</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result:</strong> The AI clearly outperformed the baseline up to about 2.5 seconds; the baseline was no better than random after just 1 second. But the AI's mistakes grew steadily throughout.</p>
+<p><strong>Result:</strong> The random forest clearly beat the baseline up to about 2.5 seconds; the baseline was no better than random after just 1 second. But the AI's mistakes grew steadily throughout.</p>
 <p><strong>What I learned:</strong> In a rollout, small mistakes compound. Every step starts from a slightly wrong position, so being accurate over one step doesn't guarantee accuracy over many. I also learned not to trust a single example: my first test used a pendulum that barely moved, which made the baseline look far better than it really was.</p>
 <h3>Day 9: AI vs Physics</h3>
 <p><strong>Aim:</strong> Compare the baseline, the AI and physics under identical conditions.</p>
-<p><strong>What I did:</strong> I added a third method: physics, using the true equations of motion with the same 0.01-second steps as the AI. All three ran a 3-second rollout on the same 15 pendulums from the same starting positions.</p>
+<p><strong>Why:</strong> The research question is whether AI can match physics, so they had to be compared under exactly the same conditions.</p>
+<p><strong>What I did:</strong> I added a third method: physics. This used the true double-pendulum equations from Day 4, stepped forward with the Euler–Cromer method from Day 2, taking the same 0.01-second steps as the AI, so both had the same number of steps to get right. All three methods ran a 3-second rollout on the same 15 pendulums from the same starting positions.</p>
 <p><strong>What I measured:</strong> the average bottom rod mistake over time.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -429,25 +499,25 @@ tr:last-child td{border-bottom:0}
 </thead>
 <tbody>
 <tr>
-<td>0.5 s</td>
+<td>0.5 seconds</td>
 <td>36°</td>
 <td>6°</td>
 <td>0.6°</td>
 </tr>
 <tr>
-<td>1.0 s</td>
+<td>1 second</td>
 <td>97°</td>
 <td>14°</td>
 <td>2.3°</td>
 </tr>
 <tr>
-<td>2.0 s</td>
+<td>2 seconds</td>
 <td>85°</td>
 <td>38°</td>
 <td>11°</td>
 </tr>
 <tr>
-<td>3.0 s</td>
+<td>3 seconds</td>
 <td>52°</td>
 <td>68°</td>
 <td>37°</td>
@@ -455,12 +525,13 @@ tr:last-child td{border-bottom:0}
 </tbody>
 </table></div>
 <p><strong>Result:</strong> Physics was the most accurate at every point, roughly 6–10 times better than the AI over the first 1.5 seconds. Even so, it was 37° off by 3 seconds, as its own small step errors grew through chaos.</p>
-<figure class="fig fig-full"><img src="chaoslab-day09-comparison.png" alt="Graph comparing the baseline, random forest and physics over time" loading="lazy"><figcaption>Average mistake over time for each method (the &quot;AI&quot; line is the random forest). Lower is better; the dashed line is random guessing.</figcaption></figure>
-
 <p><strong>What I learned:</strong> When the true equations are known, physics has a clear advantage. AI becomes valuable when the equations aren't known, because it only needs examples.</p>
+<figure class="fig fig-full"><img src="chaoslab-day09-comparison.png" alt="Average mistake over time for each method (the &quot;AI&quot; line is the random forest). Lower is better; the dashed line is random guessing." loading="lazy"><figcaption>Average mistake over time for each method (the &quot;AI&quot; line is the random forest). Lower is better; the dashed line is random guessing.</figcaption></figure>
+
 <h3>Day 10: Improving the AI</h3>
 <p><strong>Aim:</strong> Build better AI models, and test whether one-step improvements carry over to rollouts.</p>
-<p><strong>What I did:</strong> I tried two approaches: a neural network, and a hybrid model of my own design.</p>
+<p><strong>Why:</strong> The first AI might simply have been a weak model, so I needed to see whether a better one could close the gap.</p>
+<p><strong>What I did:</strong> I tried two new approaches, both built with scikit-learn: a neural network, and a hybrid of my own design.</p>
 <p>How a random forest and a neural network differ:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -494,7 +565,7 @@ tr:last-child td{border-bottom:0}
 </tbody>
 </table></div>
 <p>Because real pendulum physics changes smoothly, I expected the neural network's smooth formula to suit it better.</p>
-<p>The hybrid combined the strengths from Day 7: the AI predicts the speeds, and the exact formula works out the angles.</p>
+<p>The hybrid combined the strengths from Day 7: the random forest predicts the speeds (which it's good at), and the exact formula works out the angles (which the baseline was good at).</p>
 <p><strong>What I measured:</strong> the one-step mistake (as on Day 7) and the rollout mistake in the bottom rod's angle (as on Days 8 and 9).</p>
 <div class="table-wrap"><table>
 <thead>
@@ -529,28 +600,28 @@ tr:last-child td{border-bottom:0}
 </thead>
 <tbody>
 <tr>
-<td>0.5 s</td>
+<td>0.5 seconds</td>
 <td>6°</td>
 <td>2.4°</td>
 <td>4.1°</td>
 <td>0.6°</td>
 </tr>
 <tr>
-<td>1.0 s</td>
+<td>1 second</td>
 <td>14°</td>
 <td>5.3°</td>
 <td>4.3°</td>
 <td>2.3°</td>
 </tr>
 <tr>
-<td>2.0 s</td>
+<td>2 seconds</td>
 <td>38°</td>
 <td>24°</td>
 <td>21°</td>
 <td>11°</td>
 </tr>
 <tr>
-<td>3.0 s</td>
+<td>3 seconds</td>
 <td>68°</td>
 <td>57°</td>
 <td>33°</td>
@@ -559,13 +630,14 @@ tr:last-child td{border-bottom:0}
 </tbody>
 </table></div>
 <p><strong>Result:</strong> The neural network was the strongest AI model. Over one step it was up to 15 times more accurate than the random forest, but in rollouts only 2–3 times better. Physics remained the most accurate up to 2.5 seconds.</p>
-<figure class="fig fig-full"><img src="chaoslab-day10-rollout-comparison.png" alt="Graph of rollout mistakes for all four methods" loading="lazy"><figcaption>Rollout mistakes for all four methods. The dashed line at 20° is where a prediction counts as failed.</figcaption></figure>
-
 <p><strong>What I learned:</strong> One-step improvements only partly carry over to longer predictions. At 3 seconds the neural network appeared to edge ahead of physics, but I was sceptical: both were far off by then, only 15 pendulums had been tested, and the physics was using relatively large steps. I decided to settle it with a proper test on Day 13.</p>
+<figure class="fig fig-full"><img src="chaoslab-day10-rollout-comparison.png" alt="Rollout mistakes for all four methods. The dashed line at 20° is where a prediction counts as failed." loading="lazy"><figcaption>Rollout mistakes for all four methods. The dashed line at 20° is where a prediction counts as failed.</figcaption></figure>
+
 <h2>Week 3: The Limits of Prediction</h2>
 <h3>Day 11: The Butterfly Effect</h3>
 <p><strong>Aim:</strong> Measure how fast a tiny nudge grows, and whether more precise measurements would help.</p>
-<p><strong>What I did:</strong> I released an original pendulum alongside a nudged copy, using smaller and smaller nudges.</p>
+<p><strong>Why:</strong> To find out whether measuring the starting position more precisely would let us predict much further ahead.</p>
+<p><strong>What I did:</strong> Using my SciPy simulator, I released an original pendulum alongside a nudged copy, using smaller and smaller nudges to the top rod's starting angle.</p>
 <p><strong>What I measured:</strong> the time until the two bottom rods were more than 10° apart (the "split" time), and how the gap grew over time.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -577,23 +649,23 @@ tr:last-child td{border-bottom:0}
 <tbody>
 <tr>
 <td>0.1°</td>
-<td>5.9 s</td>
+<td>5.9 seconds</td>
 </tr>
 <tr>
 <td>0.01°</td>
-<td>7.5 s</td>
+<td>7.5 seconds</td>
 </tr>
 <tr>
 <td>0.001°</td>
-<td>10.6 s</td>
+<td>10.6 seconds</td>
 </tr>
 <tr>
 <td>0.0001°</td>
-<td>12.0 s</td>
+<td>12.0 seconds</td>
 </tr>
 <tr>
 <td>0.00001°</td>
-<td>15.4 s</td>
+<td>15.4 seconds</td>
 </tr>
 </tbody>
 </table></div>
@@ -607,19 +679,19 @@ tr:last-child td{border-bottom:0}
 </thead>
 <tbody>
 <tr>
-<td>2 s</td>
+<td>2 seconds</td>
 <td>0.000025°</td>
 </tr>
 <tr>
-<td>4 s</td>
+<td>4 seconds</td>
 <td>0.00028°</td>
 </tr>
 <tr>
-<td>6 s</td>
+<td>6 seconds</td>
 <td>0.0023°</td>
 </tr>
 <tr>
-<td>8 s</td>
+<td>8 seconds</td>
 <td>0.026°</td>
 </tr>
 </tbody>
@@ -627,12 +699,14 @@ tr:last-child td{border-bottom:0}
 <p>In the gap column, the decimal point moves one place to the right every 2 seconds, so the gap is 10 times larger each time. It isn't growing by a fixed amount; it's multiplying. That's why it stays invisible for so long, then suddenly explodes.</p>
 <p>I also tested whether it mattered which of the four starting numbers was nudged. It barely did: every version split between 10.5 and 11.4 seconds.</p>
 <p><strong>Result:</strong> Making the nudge 10,000 times smaller only kept the pendulums together for about 9 seconds longer.</p>
-<figure class="fig fig-full"><img src="chaoslab-day11-nudge-split-times.png" alt="Graph of split time for each size of nudge" loading="lazy"><figcaption>Each nudge is 10 times smaller than the one before, yet the split only comes a couple of seconds later each time.</figcaption></figure>
+<p><strong>What I learned:</strong> This is the butterfly effect. A slightly different angle produces a slightly different pull, which changes the speed, which widens the gap further, so the difference feeds itself. When the bottom rod is balanced pointing upwards, a tiny nudge decides whether it flips over or falls back, sending the two pendulums down completely different paths. So more precise measurements only help a little.</p>
+<figure class="fig fig-full"><img src="chaoslab-day11-nudge-split-times.png" alt="Each nudge is 10 times smaller than the one before, yet the split only comes a couple of seconds later each time." loading="lazy"><figcaption>Each nudge is 10 times smaller than the one before, yet the split only comes a couple of seconds later each time.</figcaption></figure>
 
-<p><strong>What I learned:</strong> This is the butterfly effect. A slightly different angle produces a slightly different pull, which changes the speed, which widens the gap further, so the difference feeds itself. At moments when the bottom rod is balanced pointing upwards, a tiny nudge decides whether it flips over or falls back, sending the two pendulums down completely different paths. The practical consequence is that more precise measurements only help a little.</p>
 <h3>Day 12: How Far Ahead Can We Predict?</h3>
 <p><strong>Aim:</strong> Measure each method's horizon, and compare how chaotic different swings are.</p>
-<p><strong>What I measured:</strong> each method's horizon: how long its prediction stayed within 20° of the real bottom rod angle, averaged over 15 pendulums.</p>
+<p><strong>Why:</strong> To put a clear number on how long each method's predictions stay useful, and on how chaotic different swings are.</p>
+<p><strong>What I did:</strong> I ran three investigations: comparing each method's horizon, measuring how chaotic different starting positions are, and testing perfect physics with a slightly wrong starting measurement.</p>
+<p><strong>What I measured:</strong> first, each method's horizon: how long its prediction stayed within 20° of the real bottom rod angle, averaged over 15 pendulums.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -643,23 +717,23 @@ tr:last-child td{border-bottom:0}
 <tbody>
 <tr>
 <td>Baseline</td>
-<td>under 0.5 s</td>
+<td>under 0.5 seconds</td>
 </tr>
 <tr>
 <td>Random forest</td>
-<td>1–1.5 s</td>
+<td>1–1.5 seconds</td>
 </tr>
 <tr>
 <td>Neural network</td>
-<td>1.5–2 s</td>
+<td>1.5–2 seconds</td>
 </tr>
 <tr>
-<td>Physics</td>
-<td>2.5–3 s</td>
+<td>Physics (Euler–Cromer)</td>
+<td>2.5–3 seconds</td>
 </tr>
 </tbody>
 </table></div>
-<p>I then measured how chaotic different swings are, using a quantity scientists call the Lyapunov exponent. It describes how quickly a tiny nudge grows: the larger it is, the more chaotic the system.</p>
+<p>Second, how chaotic different swings are, using a number scientists call the Lyapunov exponent. It describes how quickly a tiny nudge grows: the bigger the number, the more chaotic the system.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -714,9 +788,7 @@ tr:last-child td{border-bottom:0}
 </tr>
 </tbody>
 </table></div>
-<figure class="fig fig-full"><img src="chaoslab-day12-chaos-by-starting-angle.png" alt="Graph of how fast a nudge grows for each starting angle" loading="lazy"><figcaption>How fast a tiny nudge grows for different starting angles. ×1 means no growth at all.</figcaption></figure>
-
-<p>Finally, I gave perfect physics a starting angle that was slightly wrong, as a real-world measurement would be, and measured how long its predictions lasted:</p>
+<p>Third, I gave perfect physics (SciPy) a starting angle that was slightly wrong, as a real-world measurement would be, and measured how long its predictions lasted:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -727,33 +799,36 @@ tr:last-child td{border-bottom:0}
 <tbody>
 <tr>
 <td>0.1°</td>
-<td>10.7 s</td>
+<td>10.7 seconds</td>
 </tr>
 <tr>
 <td>0.01°</td>
-<td>12.8 s</td>
+<td>12.8 seconds</td>
 </tr>
 <tr>
 <td>0.001°</td>
-<td>13.8 s</td>
+<td>13.8 seconds</td>
 </tr>
 <tr>
 <td>0.0001°</td>
-<td>14.9 s</td>
+<td>14.9 seconds</td>
 </tr>
 </tbody>
 </table></div>
 <p><strong>Result:</strong> Wild swings were highly chaotic, while gentle swings hardly were at all. Perfect physics with a 0.1° measurement error still lasted about 11 seconds, compared with about 2 seconds for the AI, even when the AI was given a perfect start.</p>
-<figure class="fig fig-full"><img src="chaoslab-day12-measurement-error-horizon.png" alt="Graph of physics horizon for each measurement error, compared with the AI" loading="lazy"><figcaption>Even with a slightly wrong starting measurement, perfect physics predicts far longer than the AI does with a perfect one.</figcaption></figure>
-
-<p><strong>What I learned:</strong> Predictions fail for two distinct reasons:</p>
+<p><strong>What I learned:</strong> Predictions fail for two different reasons:</p>
 <ul>
 <li><strong>Model error:</strong> the method itself is slightly wrong at every step. This was the AI's problem.</li>
 <li><strong>Measurement error:</strong> the starting position is slightly wrong. This affects everyone in the real world, even perfect physics.</li>
 </ul>
+<figure class="fig fig-full"><img src="chaoslab-day12-chaos-by-starting-angle.png" alt="How fast a tiny nudge grows for different starting angles. ×1 means no growth at all." loading="lazy"><figcaption>How fast a tiny nudge grows for different starting angles. ×1 means no growth at all.</figcaption></figure>
+
+<figure class="fig fig-full"><img src="chaoslab-day12-measurement-error-horizon.png" alt="Even with a slightly wrong starting measurement, perfect physics predicts far longer than the AI does with a perfect one." loading="lazy"><figcaption>Even with a slightly wrong starting measurement, perfect physics predicts far longer than the AI does with a perfect one.</figcaption></figure>
+
 <h3>Day 13: Can AI Beat Physics? The Final Test</h3>
 <p><strong>Aim:</strong> Run a fully fair final comparison.</p>
-<p><strong>What I did:</strong> For the first time, I used the 15 hidden test pendulums. Every method started from the same position, either exact or nudged by 0.1° to mimic a real measurement, and was judged against what the pendulum actually did. I included physics with two step sizes to see whether finer steps would help.</p>
+<p><strong>Why:</strong> Earlier results hinted the AI might beat physics, so I needed a completely fair test on unseen pendulums to settle it.</p>
+<p><strong>What I did:</strong> For the first time, I used the 15 hidden test pendulums. Every method started from the same position, either exact or nudged by 0.1° to mimic a real measurement, and was judged against what the pendulum actually did. I ran the Euler–Cromer physics with two step sizes, 0.01 seconds and 0.001 seconds, to see whether smaller steps would help.</p>
 <p><strong>What I measured:</strong> each method's average horizon, meaning how long until its bottom rod prediction was more than 20° wrong.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -766,33 +841,33 @@ tr:last-child td{border-bottom:0}
 <tbody>
 <tr>
 <td>Neural network (AI)</td>
-<td>2.10 s</td>
-<td>2.10 s</td>
+<td>2.10 seconds</td>
+<td>2.10 seconds</td>
 </tr>
 <tr>
-<td>Physics, 0.01 s steps</td>
-<td>3.01 s</td>
-<td>3.05 s</td>
+<td>Physics, 0.01-second steps</td>
+<td>3.01 seconds</td>
+<td>3.05 seconds</td>
 </tr>
 <tr>
-<td>Physics, 0.001 s steps</td>
-<td>5.25 s</td>
-<td>4.96 s</td>
+<td>Physics, 0.001-second steps</td>
+<td>5.25 seconds</td>
+<td>4.96 seconds</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result:</strong> Physics outperformed the AI in both conditions, lasting about 2.5 times longer. Interestingly, the 0.1° nudge had no effect on the AI at all, because the AI's own step-by-step errors were much larger than the nudge.</p>
-<figure class="fig fig-full"><img src="chaoslab-day13-final-test.png" alt="Bar chart of the final test results" loading="lazy"><figcaption>Final results on 15 pendulums the AI had never seen. Longer bars are better.</figcaption></figure>
-
+<p><strong>Result:</strong> Physics outperformed the AI in both conditions, lasting about 2.5 times longer. The 0.1° nudge had no effect on the AI at all, because the AI's own step-by-step errors were much larger than the nudge.</p>
 <p><strong>What I learned:</strong></p>
 <ul>
 <li>The more accurate a method is, the more measurement precision matters. For the AI, its own errors dominated; for careful physics, the starting error became the limiting factor.</li>
-<li>The apparent AI advantage on Day 10 wasn't real. It came from my experimental choices: coarse physics steps and a small sample.</li>
+<li>The apparent AI advantage on Day 10 wasn't real. It came from my experimental choices: large physics steps and a small sample.</li>
 <li>Physics with the correct equations is like a student with the answer sheet, while the AI is like a student who has revised very well. The AI can do impressively, but the best it could ever do is match physics, not beat it.</li>
 </ul>
-<h2>Building and Sharing</h2>
+<figure class="fig fig-full"><img src="chaoslab-day13-final-test.png" alt="Final results on 15 pendulums the AI had never seen. Longer bars are better." loading="lazy"><figcaption>Final results on 15 pendulums the AI had never seen. Longer bars are better.</figcaption></figure>
+
 <h3>Day 14: Building Chaos Lab</h3>
 <p><strong>Aim:</strong> Build an interactive app so anyone can explore the project.</p>
+<p><strong>Why:</strong> So anyone, not just people who can read code, can see and test the results for themselves.</p>
 <p><strong>What I did:</strong> I built <a href="chaoslab-app.html">Chaos Lab</a>, a web app that runs both the pendulum physics and my trained neural network directly in the browser.</p>
 <div class="table-wrap"><table>
 <thead>
@@ -820,13 +895,14 @@ tr:last-child td{border-bottom:0}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result:</strong> The app reproduces my Python results exactly, and verifies this automatically each time it loads.</p>
+<p><strong>What I measured:</strong> whether the app gives the same answers as my original Python code.</p>
+<p><strong>Result:</strong> The app reproduces my Python results exactly, and checks this automatically each time it loads.</p>
 <p><strong>What I learned:</strong> Good graphs are designed around the reader. My early versions were cluttered and hard to interpret, so I simplified them and split the app into separate pages.</p>
-<figure class="fig fig-full"><img src="chaoslab-screenshot-explore.jpg" alt="Screenshot of the Explore page" loading="lazy"><figcaption>Explore page, with two pendulums side by side.</figcaption></figure>
+<figure class="fig fig-full"><img src="chaoslab-screenshot-explore.jpg" alt="Explore page, with two pendulums side by side." loading="lazy"><figcaption>Explore page, with two pendulums side by side.</figcaption></figure>
 
-<figure class="fig fig-full"><img src="chaoslab-screenshot-analyse.jpg" alt="Screenshot of the Analyse page" loading="lazy"><figcaption>Analyse page, showing how far off the AI gets.</figcaption></figure>
+<figure class="fig fig-full"><img src="chaoslab-screenshot-analyse.jpg" alt="Analyse page, showing how far off the AI gets." loading="lazy"><figcaption>Analyse page, showing how far off the AI gets.</figcaption></figure>
 
-<figure class="fig fig-full"><img src="chaoslab-screenshot-game.jpg" alt="Screenshot of the Beat the AI page" loading="lazy"><figcaption>Beat the AI page, after a finished round.</figcaption></figure>
+<figure class="fig fig-full"><img src="chaoslab-screenshot-game.jpg" alt="Beat the AI page, after a finished round." loading="lazy"><figcaption>Beat the AI page, after a finished round.</figcaption></figure>
 
 <h3>Day 15: Presenting My Findings</h3>
 <p><strong>Aim:</strong> Write up the project and share it.</p>
