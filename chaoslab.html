@@ -157,7 +157,7 @@ tr:last-child td{border-bottom:0}
   .site-head nav a{padding:7px 11px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.big-eq{margin:6px 0 1.4em;padding:22px 16px;text-align:center;font-size:1.45rem;font-weight:600;background:var(--quote);border-radius:10px}.fig figcaption{font-size:.9rem;line-height:1.5;color:var(--ink-2);margin-top:8px}
+.explain-box{margin:8px 0 1.6em;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--quote)}.explain-box h4{margin:0 0 10px;font-size:1.1rem}.explain-box p:last-child{margin-bottom:0}.explain-box .big-eq{background:var(--bg,#fff);margin:10px 0 14px}.big-eq{margin:6px 0 1.4em;padding:22px 16px;text-align:center;font-size:1.45rem;font-weight:600;background:var(--quote);border-radius:10px}.fig figcaption{font-size:.9rem;line-height:1.5;color:var(--ink-2);margin-top:8px}
 </style>
 <script src="analytics.js" defer></script>
 </head>
@@ -839,6 +839,22 @@ tr:last-child td{border-bottom:0}
 </tr>
 </tbody>
 </table></div>
+<div class="explain-box">
+<h4>What is the Lyapunov exponent?</h4>
+<p>It's one number that tells you <strong>how chaotic a swing is</strong>, by measuring how fast a tiny difference grows.</p>
+<p><strong>Step 1: the multiplier.</strong> Release two pendulums a tiny amount apart. Every second, the gap between them gets multiplied by roughly the same amount. For the 150°, 0° swing, the gap gets about 4.85 times bigger every second.</p>
+<p><strong>Step 2: turn it into an exponent.</strong> The Lyapunov exponent is the power you raise the number <em>e</em> (about 2.718, a special number in maths, like π) to, to get that multiplier:</p>
+<div class="big-eq">multiplier each second = e<sup>Lyapunov exponent</sup></div>
+<p>So e<sup>1.58</sup> ≈ 4.85, e<sup>1.05</sup> ≈ 2.85 and e<sup>0.01</sup> ≈ 1.01. That's how each exponent in the table was worked out from its multiplier.</p>
+<p><strong>How to read it:</strong></p>
+<ul>
+<li><strong>0</strong> means the gap doesn't grow at all (×1): not chaotic.</li>
+<li><strong>Above 0</strong> means the gap grows. The bigger the number, the more chaotic the swing.</li>
+<li><strong>Below 0</strong> would mean the gap shrinks, like a real pendulum with friction slowly settling down.</li>
+</ul>
+<p><strong>Why use an exponent?</strong> It gives a handy rule: the gap grows 10 times bigger every <strong>2.3 ÷ exponent</strong> seconds. For the 120°, −20° swing (exponent 1.05), that's about every 2.2 seconds, which matches Day 11, where the gap grew 10 times bigger every 2 seconds.</p>
+</div>
+
 <p><strong>3. SciPy predictions from a slightly wrong starting angle:</strong></p>
 <div class="table-wrap"><table>
 <thead>
