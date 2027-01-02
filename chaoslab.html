@@ -326,7 +326,7 @@ tr:last-child td{border-bottom:0}
 </tbody>
 </table></div>
 <p><strong>Result:</strong> Making the steps 10 times smaller made the error 10 times smaller, getting closer and closer to 0. SciPy came very close indeed: about 100,000 times more accurate than my best Euler–Cromer run, while still taking only about 0.05 seconds per simulation.</p>
-<p><strong>What I learned:</strong> More accuracy usually costs more time, but here the trade-off was clearly worth it. SciPy isn't perfectly exact, but its errors are thousands of times smaller than anything measured later in this project, so from this point on I used SciPy to produce the "real answers".</p>
+<p><strong>What I learned:</strong> More accuracy usually costs more time, but here the trade-off was clearly worth it. SciPy isn't perfectly exact, but its errors are thousands of times smaller than anything measured later in this project, <strong>so from this point on I used SciPy to produce the "real answers".</strong></p>
 <h3>Day 4: The Double Pendulum</h3>
 <p><strong>Aim:</strong> Build a double-pendulum simulator and check that it works.</p>
 <p><strong>Why:</strong> The double pendulum is the chaotic system the whole project is about, so I needed a simulator for it that I could trust.</p>
@@ -754,7 +754,19 @@ tr:last-child td{border-bottom:0}
 <p><strong>Why:</strong> To put a clear number on how long each method's predictions stay useful, and on how chaotic different swings are.</p>
 <p><strong>What I did:</strong> I ran three investigations.</p>
 <p><strong>1. Each method's horizon.</strong> Using the results from Days 9 and 10, I found how long each method's prediction stayed within 20° of the real bottom rod angle, averaged over 15 pendulums.</p>
-<p><strong>2. How chaotic different swings are.</strong> For seven different starting positions, I used SciPy to release a pendulum and a copy nudged by 0.00001°. I measured how many times bigger the gap between them grew each second. Scientists express this growth rate as a number called the Lyapunov exponent, named after the Russian mathematician Aleksandr Lyapunov. An exponent of 0 means a nudge doesn't grow at all (not chaotic); the bigger the exponent, the faster a nudge grows and the more chaotic the swing.</p>
+<p><strong>2. How chaotic different swings are.</strong> Some swings are much more chaotic than others. To measure this, I used SciPy to release a pendulum and a copy nudged by just 0.00001°, from seven different starting positions, then watched how fast the gap between them grew.</p>
+<p>In a chaotic swing, the gap doesn't grow by the same amount each second; it multiplies (as seen on Day 11). So I measured how many times bigger the gap got every second:</p>
+<ul>
+<li><strong>×1</strong> means the gap stays the same size, so the nudge never grows. Not chaotic.</li>
+<li><strong>×2</strong> means the gap doubles every second.</li>
+<li><strong>×4.85</strong> means the gap gets almost 5 times bigger every second. Very chaotic.</li>
+</ul>
+<p>Scientists describe this growth with a number called the Lyapunov exponent (say "lee-ah-POO-noff"). It's named after the Russian mathematician Aleksandr Lyapunov, who studied how small changes grow in the 1890s. It's worked out from the "times bigger every second" number with a calculator button called ln. You don't need to calculate it yourself. It just gives the same information on a scale that starts at zero:</p>
+<ul>
+<li><strong>0</strong> = the nudge doesn't grow (not chaotic)</li>
+<li><strong>above 0</strong> = the nudge grows (chaotic)</li>
+<li>the bigger the number, the more chaotic the swing</li>
+</ul>
 <p><strong>3. How much an imperfect measurement matters.</strong> Any prediction has to start from a measured position, and real measurements are never exact. So for each of the 15 pendulums, I ran SciPy twice: once from the true starting angle (what really happened), and once from a starting angle that was slightly wrong, as if it had been measured imperfectly. I then timed how long the two stayed within 20° of each other.</p>
 <p><strong>What I measured:</strong></p>
 <p><strong>1. Each method's horizon:</strong></p>
@@ -788,9 +800,9 @@ tr:last-child td{border-bottom:0}
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th>Starting angles</th>
-<th>Swing</th>
-<th>Nudge multiplies each second by</th>
+<th>Starting angles (top, bottom)</th>
+<th>Type of swing</th>
+<th>Gap gets this many times bigger each second</th>
 <th>Lyapunov exponent</th>
 </tr>
 </thead>
@@ -839,22 +851,6 @@ tr:last-child td{border-bottom:0}
 </tr>
 </tbody>
 </table></div>
-<div class="explain-box">
-<h4>What is the Lyapunov exponent?</h4>
-<p>It's one number that tells you <strong>how chaotic a swing is</strong>, by measuring how fast a tiny difference grows.</p>
-<p><strong>Step 1: the multiplier.</strong> Release two pendulums a tiny amount apart. Every second, the gap between them gets multiplied by roughly the same amount. For the 150°, 0° swing, the gap gets about 4.85 times bigger every second.</p>
-<p><strong>Step 2: turn it into an exponent.</strong> The Lyapunov exponent is the power you raise the number <em>e</em> (about 2.718, a special number in maths, like π) to, to get that multiplier:</p>
-<div class="big-eq">multiplier each second = e<sup>Lyapunov exponent</sup></div>
-<p>So e<sup>1.58</sup> ≈ 4.85, e<sup>1.05</sup> ≈ 2.85 and e<sup>0.01</sup> ≈ 1.01. That's how each exponent in the table was worked out from its multiplier.</p>
-<p><strong>How to read it:</strong></p>
-<ul>
-<li><strong>0</strong> means the gap doesn't grow at all (×1): not chaotic.</li>
-<li><strong>Above 0</strong> means the gap grows. The bigger the number, the more chaotic the swing.</li>
-<li><strong>Below 0</strong> would mean the gap shrinks, like a real pendulum with friction slowly settling down.</li>
-</ul>
-<p><strong>Why use an exponent?</strong> It gives a handy rule: the gap grows 10 times bigger every <strong>2.3 ÷ exponent</strong> seconds. For the 120°, −20° swing (exponent 1.05), that's about every 2.2 seconds, which matches Day 11, where the gap grew 10 times bigger every 2 seconds.</p>
-</div>
-
 <p><strong>3. SciPy predictions from a slightly wrong starting angle:</strong></p>
 <div class="table-wrap"><table>
 <thead>
@@ -882,13 +878,17 @@ tr:last-child td{border-bottom:0}
 </tr>
 </tbody>
 </table></div>
-<p><strong>Result:</strong> Wild swings were highly chaotic, while gentle swings hardly were at all. SciPy with a starting angle 0.1° wrong still lasted about 11 seconds, compared with about 2 seconds for the AI, even when the AI was given the exact start.</p>
+<p><strong>Result:</strong></p>
+<ul>
+<li>Wild swings that start high up are very chaotic: their gap grows several times bigger every second. Gentle swings that start near the bottom are hardly chaotic at all: their gap barely grows, so they stay predictable for a long time.</li>
+<li>SciPy with a starting angle 0.1° wrong still lasted about 11 seconds, compared with about 2 seconds for the AI, even when the AI was given the exact start.</li>
+</ul>
 <p><strong>What I learned:</strong> Predictions fail for two different reasons:</p>
 <ul>
 <li><strong>Model error:</strong> the method itself is slightly wrong at every step. This was the AI's problem.</li>
 <li><strong>Measurement error:</strong> the starting position is slightly wrong. This affects every method in the real world, even one using the correct equations.</li>
 </ul>
-<figure class="fig fig-full"><img src="chaoslab-day12-chaos-by-starting-angle.png" alt="How fast a tiny nudge grows for different starting angles. ×1 means no growth at all." loading="lazy"><figcaption>How fast a tiny nudge grows for different starting angles. ×1 means no growth at all.</figcaption></figure>
+<figure class="fig fig-full"><img src="chaoslab-day12-chaos-by-starting-angle.png" alt="How many times bigger a tiny nudge gets each second, for different starting angles. ×1 means the nudge doesn&#x27;t grow at all." loading="lazy"><figcaption>How many times bigger a tiny nudge gets each second, for different starting angles. ×1 means the nudge doesn&#x27;t grow at all.</figcaption></figure>
 
 <figure class="fig fig-full"><img src="chaoslab-day12-measurement-error-horizon.png" alt="Even starting from a slightly wrong angle, SciPy predicts far longer than the AI does from the exact start." loading="lazy"><figcaption>Even starting from a slightly wrong angle, SciPy predicts far longer than the AI does from the exact start.</figcaption></figure>
 
